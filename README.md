@@ -9,7 +9,7 @@
 **面向 DeepSeek Harness 的《广告法》与国内主流平台内容合规确定性预检插件：按“绝对违法词 / 需附资质证明 / 平台限流词”三级定级扫描文案与长图 OCR 文本，带语境豁免白名单与安全替换建议。**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero native deps
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero native deps
 <!-- /automd:compat -->
 
 > **双轴隐私边界**：轴1 执行隔离：`Plugin Local-Only`（全部法规词库匹配、语境豁免与修订建议均在本机离线运行，未发布营销物料不外泄）；轴2 端到端数据边界：`Egress: Unknown (Host-Managed)`（命中条款与改写建议会进入宿主 LLM 上下文，取决于宿主机模型端点）。
@@ -82,7 +82,7 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-ad-lint'
 ## 兼容性
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**：`>=24.9.0 <25`
+- **Node.js**：`>=24.9.0 <25 || >=26.13.1`
 - **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`@deepseek-ai/cordis >=4.0.5 <5.0.0`
 
 ## FAQ
