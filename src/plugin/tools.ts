@@ -25,6 +25,7 @@ export function createTools() {
       },
       render: (_args, value) => text(value.clean ? 'PASS: no ad-law or throttle hits.' : `Found ${value.finding_count} risk(s):\n${value.findings.join('\n')}`),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const res = scanAdText(args.copy_text, args.pack_ids)
       return {
@@ -54,6 +55,7 @@ export function createTools() {
       },
       render: (_args, value) => text(`Scanned ${value.slice_count} image slice(s): ${value.findings.length} finding(s).\n${value.findings.join('\n')}`),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const all: string[] = []
       args.ocr_slices.forEach((slice: string, idx: number) => {
@@ -72,6 +74,7 @@ export function createTools() {
       schema: { type: 'object', additionalProperties: false, properties: { found: { type: 'boolean', required: true }, detail: { type: 'string', required: true } } },
       render: (_args, value) => text(value.detail),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const rule = explainAdRule(args.query)
       if (!rule) return { found: false, detail: `No rule matched "${args.query}".` }
@@ -87,6 +90,7 @@ export function createTools() {
       schema: { type: 'object', additionalProperties: false, properties: { packs: { type: 'array', items: { type: 'string' }, required: true } } },
       render: (_args, value) => text(value.packs.join('\n')),
     },
+    isConcurrencySafe: () => true,
     async execute() {
       return { packs: Object.values(AD_RULEPACKS).map((p) => `${p.info.packId}: ${p.info.name} (effectiveFrom ${p.info.effectiveFrom}, ${p.info.ruleCount} rules)`) }
     },
