@@ -1,0 +1,8 @@
+{
+  "name": "dsh-ad-lint",
+  "meta": {
+    "title": "Ad Lint Advertising Law & Platform Compliance Pre-Check",
+    "summary": "Deterministic Chinese Advertising Law and platform content compliance pre-check engine for DeepSeek Harness with 3-tier severity scanning, context exemptions, and safe replacements.",
+    "detail": "dsh-ad-lint provides 4 local-only R0 read-only tools for DeepSeek Harness (DSH 0.4.x)—ad_scan_text, ad_scan_image_ocr, ad_explain_rule, and ad_list_rulepacks—combining DFA/Aho-Corasick scanning, context exemption whitelists, and versioned industry/platform rulepacks (General Advertising Law, Cosmetics, Food/Health, Xiaohongshu/Douyin) with zero native dependencies. See docs/MARKET-en.md for full details."
+  }
+}

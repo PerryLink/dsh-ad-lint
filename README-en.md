@@ -1,95 +1,47 @@
 # dsh-ad-lint
 
-[简体中文](README.md) | English
+[简体中文](README.md) | **English** | [繁體中文](README-zh-TW.md) | [日本語](README-ja.md) | [한국어](README-ko.md) | [हिन्दी](README-hi.md) | [Español](README-es.md) | [Português](README-pt.md) | [Français](README-fr.md) | [Deutsch](README-de.md) | [Русский](README-ru.md)
 
-> Advertising compliance linter for China Advertising Law, e-commerce prohibited superlatives, medical/finance claims, and OCR poster text (`perrylink-ad-lint`).
+Deterministic Chinese Advertising Law and platform content compliance pre-check plugin for **DeepSeek Harness (DSH 0.4.x)** (Cordis ID: `perrylink-ad-lint`). Uses a DFA/Aho-Corasick engine with context exemption whitelists to classify copy and long-image OCR text into prohibited claims, proof-required claims, and platform throttling triggers—complete with statutory citations and safe replacement suggestions.
 
-<!-- automd:compat -->
-- **DSH Compatibility**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
-- **Data Flow**: Local-only rule engine; zero marketing drafts uploaded
-- **License**: Apache-2.0
-<!-- /automd:compat -->
-
-## Overview
-
-`dsh-ad-lint` scans marketing copy, livestream scripts, product detail pages, and OCR-extracted poster text against structured China Advertising Law and platform compliance rulepacks. Each finding includes severity, matched span, statutory/platform rationale, and safer rewrite directions.
-
-## Quick Start
-
-Install the plugin in DeepSeek Harness:
+## Installation
 
 ```bash
-dsh plugin add dsh-ad-lint
+dsh plugin --profile <name> add dsh-ad-lint
 ```
 
-Or configure it in `cordis.patch.yml`:
-
-```yaml
-plugins:
-  perrylink-ad-lint:
-    defaultRulepacks:
-      - cn-ad-law-general
-      - ecom-superlatives
-```
-
-**First prompt to try**:
-
-> Scan our Q2 skincare launch copy against the general China Advertising Law and cosmetics rulepacks, explain every high-severity hit, and suggest compliant alternatives.
-
-## Core Capabilities
-
-- **Copy & Script Linting**: Flags absolute superlatives, unsubstantiated efficacy claims, and prohibited medical/financial promises (`ad_scan_text`).
-- **Poster & Banner OCR Review**: Scans OCR text blocks from creative assets with bounding/region context (`ad_scan_image_ocr`).
-- **Statutory Rule Explanations**: Returns the exact rule ID, risk tier, rationale, and compliant phrasing patterns (`ad_explain_rule`).
-- **Modular Rulepack Catalog**: Lists built-in general, cosmetics, food/health, education, and finance compliance rulepacks (`ad_list_rulepacks`).
-
-## How It Works
-
-1. Inspect available domain rulepacks via `ad_list_rulepacks`.
-2. Lint text drafts (`ad_scan_text`) or poster OCR outputs (`ad_scan_image_ocr`).
-3. Drill into any flagged rule with `ad_explain_rule` to revise copy before publishing.
+- **Compatibility**: DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` default PTC mode), Node.js `^24.22.3 || >=26.13.1`, zero native dependencies.
+- **OCR Pairing**: `ad_scan_image_ocr` scans segmented OCR text; for raw detail-page images, pair with `dsh-ingest` for local OCR extraction first.
 
 ## Tools
 
-| Tool | Purpose | Side Effects |
+This is a tool-only plugin (no standalone Web UI) registering 4 R0 read-only tools:
+
+| Tool | Risk Level | Description |
 | --- | --- | --- |
-| `ad_scan_text` | Scan marketing copy or scripts against selected compliance rulepacks | Read-only |
-| `ad_scan_image_ocr` | Lint OCR text blocks extracted from banners, posters, or product images | Read-only |
-| `ad_explain_rule` | Explain a specific rule ID, risk level, legal basis, and safe rewrite guidance | Read-only |
-| `ad_list_rulepacks` | List installed compliance rulepacks and their vertical coverage | Read-only |
+| `ad_scan_text` | R0 Read-Only | Scans plain text or Markdown copy against selected rulepacks, outputting `prohibited` / `proof_required` / `platform_throttle` matches and safe replacements. |
+| `ad_scan_image_ocr` | R0 Read-Only | Runs compliance pre-checks on sliced detail-page OCR text and pinpoints violating segments. |
+| `ad_explain_rule` | R0 Read-Only | Explains a rule ID with statutory citations, enforcement guidance, and compliant rewrite examples. |
+| `ad_list_rulepacks` | R0 Read-Only | Lists all built-in rulepacks (General Advertising Law, Cosmetics, Food/Health, Xiaohongshu/Douyin) with versions and rule counts. |
+
+## Typical Workflow
+
+1. **List Rulepacks**: Call `ad_list_rulepacks` to inspect available industry and platform packs.
+2. **Pre-Publish Screening**: Run `ad_scan_text` or `ad_scan_image_ocr` on campaign copy or detail-page OCR slices, automatically applying objective context exemptions.
+3. **Verify & Revise**: Call `ad_explain_rule` for any flagged rule ID to review statutory basis and apply safe replacement wording.
 
 ## Configuration
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `defaultRulepacks` | `string[]` | `['cn-ad-law-general', 'ecom-superlatives']` | Rulepacks enabled when none are specified |
+No plugin-level configuration keys are required. All 4 read-only tools work out of the box immediately after installation.
 
-## Security & Privacy Boundaries
+## Security & Privacy
 
-- **Local-Only Campaign Review**: Unreleased campaign creatives and scripts stay strictly local.
-- **Not Formal Legal Counsel**: Designed as a pre-publication compliance linter; high-stakes campaigns should still undergo qualified legal review.
+- **Network Policy**: `Plugin Local-Only` / `Egress: Unknown (Host-Managed)`. All rule matching and context exemptions run offline locally so unreleased campaign copy never leaves your device.
+- **Legal Boundary**: Pre-check results assist pre-publish screening and do not constitute formal legal advice; high-risk verticals (medical devices, prescription drugs, finance, health foods) still require professional legal review.
 
-## Compatibility
+## Documentation & License
 
-Tested against DeepSeek Harness `0.4.0-rc.1`, `@deepseek-ai/cordis` `4.2.x`, and Node.js `24.9+`.
-
-## FAQ
-
-**Does it distinguish context where an absolute word is permitted (e.g., factual model names)?**
-Yes. Rulepacks return severity tiers and explanations so reviewers can verify factual exceptions rather than blindly deleting words.
-
-## Ecosystem
-
-Part of the **PerryLink DSH Plugin Ecosystem**. Pairs with `dsh-sku-prep` (e-commerce catalog preflight) and `dsh-review-miner` (marketing VoC).
-
-## Development & License
-
-```bash
-pnpm install
-pnpm run check
-```
-
-Licensed under the **Apache-2.0** License.
-
-<!-- automd:footer -->
+- Chinese Market Listing: [docs/MARKET-zh.md](docs/MARKET-zh.md)
+- English Market Listing: [docs/MARKET-en.md](docs/MARKET-en.md)
+- Screenshot Storyboard: [docs/SCREENSHOT-STORYBOARD.md](docs/SCREENSHOT-STORYBOARD.md)
+- License: Apache-2.0 (see [LICENSE](LICENSE))

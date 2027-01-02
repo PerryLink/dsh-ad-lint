@@ -1,0 +1,8 @@
+{
+  "name": "dsh-ad-lint",
+  "meta": {
+    "title": "Ad Lint 广告法与平台合规确定性预检",
+    "summary": "面向 DeepSeek Harness 的《广告法》与国内主流平台内容合规确定性预检插件：按绝对违法词、需附资质证明词与平台限流词三级扫描文案与长图 OCR 文本，带语境豁免与安全替换建议。",
+    "detail": "dsh-ad-lint 为 DeepSeek Harness（DSH 0.4.x）提供 4 个纯本地 R0 只读工具（ad_scan_text、ad_scan_image_ocr、ad_explain_rule、ad_list_rulepacks），内置通用《广告法》、美妆护肤、食品保健及小红书/抖音规则包，通过 DFA/Aho-Corasick 确定性匹配与语境豁免白名单输出法条依据和安全替换词。详细市场说明见 docs/MARKET-zh.md。"
+  }
+}
